@@ -56,14 +56,14 @@ de:
           room: EG
           teacher: Fabio Gerhold
         - id: 7-12
-          start_local: 2026-12-04 17:30
+          start_local: 2026-12-07 17:30
           end_local: 2026-12-07 19:00
           venue: orpheumgasse
           room: 1b
           teacher: Fabio
         - id: 14-12
-          start_local: 2026-12-04 17:30
-          end_local: 2026-12-04 19:00
+          start_local: 2026-12-14 17:30
+          end_local: 2026-12-14 19:00
           venue: orpheumgasse
           room: 1a
           teacher: Fabio
