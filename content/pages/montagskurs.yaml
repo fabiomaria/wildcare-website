@@ -55,6 +55,12 @@ de:
           venue: orpheumgasse
           room: EG
           teacher: Fabio Gerhold
+        - id: 7-12
+          start_local: 2026-12-04 17:30
+          end_local: 2026-12-07 19:00
+          venue: orpheumgasse
+          room: 1b
+          teacher: Fabio
     hero:
       image: assets/images/warum-ci.jpg
     practice:
