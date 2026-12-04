@@ -61,6 +61,17 @@ de:
           venue: orpheumgasse
           room: 1b
           teacher: Fabio
+        - id: 14-12
+          start_local: 2026-12-04 17:30
+          end_local: 2026-12-04 19:00
+          venue: orpheumgasse
+          room: 1a
+          teacher: Fabio
+        - id: '21226'
+          start_local: 2026-12-21 17:30
+          end_local: 2026-12-21 19:00
+          venue: orpheumgasse
+          room: 2 Stock
     hero:
       image: assets/images/warum-ci.jpg
     practice:
