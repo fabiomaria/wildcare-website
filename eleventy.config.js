@@ -15,6 +15,7 @@ const {
   parseYaml,
 } = require("./scripts/schema/lib");
 const calendar = require("./lib/calendar");
+const { lastChanged } = require("./lib/calendar/last-changed");
 const { deriveDatedStatus, deriveWorkshopStatus, finalSessionEnd, localMinute } = require("./lib/calendar/lifecycle");
 
 function loadYamlFile(file) {
@@ -597,6 +598,11 @@ function loadCalendar() {
       const raw = normalizeCalendarRecord(normalizeNativeI18nRecord(loadYamlFile(path.join(dir, filename))));
       if (raw?.global?.schedule) {
         const def = calendar.toDefinition(raw, { venues });
+        const venueIds = new Set([def.venue, ...(def.sessions || []).map((session) => session.venue || def.venue)].map((venue) => venue.id));
+        def.updatedAt = lastChanged([
+          path.join(dir, filename),
+          ...[...venueIds].map((id) => path.join(__dirname, "content", "venues", `${id}.yaml`)),
+        ], { cwd: __dirname, fallback: def.updatedAt });
         statusById[def.id] = raw.global.status;
         definitions.push(def);
       }
@@ -832,6 +838,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("eventPages", () => loadEventContent());
   eleventyConfig.addGlobalData("montagskursFeatured", () => loadMontagskursFeatured(calendarData));
   eleventyConfig.addGlobalData("upcomingItems", () => loadUpcomingItems(calendarData, loadWorkshopContent()));
+  eleventyConfig.addGlobalData("upcomingSessions", () => calendar.listUpcomingSessions(calendarData.feedDefinitions, {
+    nowLocal: localMinute(),
+    withoutPage: new Set(loadWorkshopContent().all.filter((workshop) => !workshop.has_detail_page).map((workshop) => workshop.slug)),
+  }));
   eleventyConfig.addFilter("eventJsonLd", (def) => def.mode === "recurring"
     ? calendar.recurringJsonLd(def, { locale: def.primaryLocale })
     : calendar.eventJsonLd(def, { locale: def.primaryLocale }));

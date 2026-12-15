@@ -82,7 +82,7 @@ When creating a new page, ensure:
 - "Wild Care" (brand name)
 - "Journal" (nav link — same in both languages)
 - "Instagram", email addresses, "Impressum", "Datenschutz" (legal pages remain in German)
-- Time formats (17:45 – 19:15)
+- Time formats (17:30 – 19:00)
 - Addresses (Orpheumgasse 11, Graz)
 
 ## File Reference

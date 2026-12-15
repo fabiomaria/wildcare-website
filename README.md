@@ -21,6 +21,8 @@ Production website and CMS for [wildcare.space](https://wildcare.space), built w
 
 ## Local Development
 
+The local checkout is `~/Projects/wild-care-website`. Keep it out of Google Drive: sync breaks `node_modules` and stalls git.
+
 ```bash
 npm ci
 npm run dev
@@ -84,11 +86,25 @@ Each published dated record can produce:
 - a human-readable leaf page for events and featured Montagskurs dates;
 - inclusion in the generated `/sitemap.xml` when it has an HTML page.
 
+The Programme page slider shows one card per upcoming session (`lib/calendar/session-list.js`) from the same records as `/wildcare.ics`. Cancelled, draft and unlisted dates are left out; postponed ones are marked. Its buttons subscribe to `/wildcare.ics` through `webcal://` or Google Calendar. The homepage slider still shows one card per offer, up to six.
+
+Calendar files carry the `Europe/Vienna` timezone. `LAST-MODIFIED` and `SEQUENCE` come from the newest git commit of the record or its venue files (`lib/calendar/last-changed.js`), so the deployment checks out the full history. Without git history, the record's `updated_at` is used.
+
+Validation rejects a session that does not end after it starts or that lasts more than 16 hours. The deployment then stops and the live site stays unchanged until the date is corrected.
+
 Featured occurrence pages use human-readable dates in their title, description, heading, and `<time>` elements. Their JSON-LD uses the leaf-page URL and event name, while the machine-readable `startDate` and `endDate` remain floating local times.
 
 Leaf pages are written one directory deep (`events/<id>.html`, `montagskurs/<date>.html`, `journal/<slug>.html`), so any nested template **must set `{%- set pathPrefix = "../" -%}` before including `partials/nav.njk`**. The shared nav and footer emit root-page-relative links (`index`, `team`, …) via the `navigationUrl` filter; without the prefix they resolve against the subdirectory and produce broken URLs like `/events/index`. Root-level templates (`index.njk`, `team.njk`, …) leave `pathPrefix` unset. This is unrelated to the `www` → apex redirect — it affects every nested page regardless of the domain used to reach it.
 
 Preview calendar changes locally with `npm run dev`, then check `/montagskurs/<date>`, `/events/<id>`, `/wildcare.ics`, and `/sitemap.xml`. The deployment workflow runs `npm run schema:check` and `npm run build` before publishing.
+
+### CMS event archive views
+
+Events and both Workshop collections open with an Upcoming filter. Select Past events in the filter menu to edit older records. The build generates these views from each record’s final session end in Europe/Vienna; the existing daily Pages job refreshes them. Records are preserved in place, including drafts and calendar history. Undated and ongoing recurring records remain in Upcoming.
+
+Structured session lists, including Montagskurs, have Upcoming and Past events controls. Finished sessions are hidden by default without removing them from the saved list. Session visibility refreshes while the CMS is open. Scheduled times use half-hour steps (:00 or :30).
+
+`admin/config.yml` remains the source configuration; `scripts/cms-event-views.js` generates the deployed `_site/admin/config.yml` after Eleventy finishes. It also applies an exact-match compatibility fix to the deployed Sveltia bundle so obsolete remembered filters reset to Upcoming after an archive refresh. The pinned source bundle is unchanged. `admin/event-lists.js` depends on the pinned CMS list markup; recheck its selectors when upgrading Sveltia.
 
 #### Recent scheduling decisions
 
@@ -132,7 +148,7 @@ Never commit Worker secrets. They are managed through Wrangler.
 
 ## Deployment
 
-Pushing the `production` branch triggers `.github/workflows/deploy.yml`, which runs on Node.js 24, installs with `npm ci`, validates the schema, builds `_site/`, and deploys it to GitHub Pages. A scheduled run at 00:15 UTC rebuilds the site daily so date-driven lifecycle changes publish without a content commit.
+Pushing the `production` branch triggers `.github/workflows/deploy.yml`, which runs on Node.js 24, installs with `npm ci`, validates the schema, builds `_site/`, and deploys it to GitHub Pages. A scheduled run at 05:25 UTC rebuilds the site daily so date-driven lifecycle changes publish without a content commit.
 
 Because the CMS also commits directly to `production`, fetch and rebase onto the latest remote branch before pushing local changes (for example, `git fetch origin production && git rebase origin/production`).
 
@@ -151,19 +167,15 @@ cd ../worker-auth
 npm run deploy
 ```
 
-## Project Documentation
+## Documentation for current work
 
-- [Contrast accessibility review](docs/accessibility-contrast.md)
-- [Greenfield CMS implementation playbook](docs/CMS-GREENFIELD-IMPLEMENTATION-PLAYBOOK.md)
-- [Current documentation index](docs/superpowers/README.md)
-- [Sveltia backend rework and follow-up](docs/superpowers/plans/2026-07-18-sveltia-backend-rework.md)
-- [CMS implementation brief](docs/superpowers/specs/2026-07-17-github-pages-cms-implementation-brief.md)
-- [Translation conventions](TRANSLATION.md)
+- [Agent rules](CLAUDE.md): branch, storage, implementation boundaries and verification.
+- [Brand guide](brand.html): colours, typography, components and tone. Consult it before any new design.
+- [Editing guide](EDITING.md): current CMS collections and editing workflow.
+- [Translation conventions](TRANSLATION.md): browser language switching.
+- [Generated schema reference](docs/generated/content-schema-v2.md): field reference, regenerated by tooling.
+- [CMS authentication](worker-auth/README.md): OAuth Worker operations.
 
-### CMS event archive views
+## Document storage — updated 2026-12-11
 
-Events and both Workshop collections open with an Upcoming filter. Select Past events in the filter menu to edit older records. The build generates these views from each record’s final session end in Europe/Vienna; the existing daily Pages job refreshes them. Records are preserved in place, including drafts and calendar history. Undated and ongoing recurring records remain in Upcoming.
-
-Structured session lists, including Montagskurs, have Upcoming and Past events controls. Finished sessions are hidden by default without removing them from the saved list. Session visibility refreshes while the CMS is open. Scheduled times use half-hour steps (:00 or :30).
-
-`admin/config.yml` remains the source configuration; `scripts/cms-event-views.js` generates the deployed `_site/admin/config.yml` after Eleventy finishes. It also applies an exact-match compatibility fix to the deployed Sveltia bundle so obsolete remembered filters reset to Upcoming after an archive refresh. The pinned source bundle is unchanged. `admin/event-lists.js` depends on the pinned CMS list markup; recheck its selectors when upgrading Sveltia.
+All website developer documentation, legal Markdown bodies (`content/legal/bodies/`), generated schema references (`docs/generated/`), and migration fixtures live directly in this repository as regular files (not in the Obsidian vault and not via symlinks). Reconcile remote Sveltia CMS commits (`git fetch origin production && git rebase origin/production`) before publishing local changes.

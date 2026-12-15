@@ -56,6 +56,51 @@ test("CMS datetime output is normalized before validation", () => {
   assert.deepEqual(validateRecord(record, { type: "event", registry, venueIds }).errors, []);
 });
 
+function sessionErrors(end) {
+  const record = {
+    schema_version: 2,
+    global: {
+      id: "cms-event",
+      intended_locales: ["en"],
+      status: "upcoming",
+      route: "/events/cms-event",
+      venue: "fixture-venue",
+      schedule: {
+        event_status: "scheduled",
+        mode: "dates",
+        sessions: [{ id: "261123", start_local: "2026-11-23 18:00", end_local: end }],
+      },
+    },
+    locales: { en: { title: "CMS Event", summary: "Normalized CMS output." } },
+  };
+  return validateRecord(record, { type: "event", registry, venueIds }).errors;
+}
+
+test("a session lasting more than 16 hours is rejected, naming the session", () => {
+  const errors = sessionErrors("2026-11-26 19:15");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /session.*261123.*lasts more than 16 hours/);
+});
+
+test("a session must end after it starts", () => {
+  for (const end of ["2026-11-23 17:00", "2026-11-23 18:00"]) {
+    const errors = sessionErrors(end);
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /session.*261123.*must end after it starts/);
+  }
+});
+
+test("an evening session may end past midnight, up to 16 hours", () => {
+  assert.deepEqual(sessionErrors("2026-11-24 01:00"), []);
+  assert.deepEqual(sessionErrors("2026-11-24 10:00"), []);
+});
+
+test("an invalid session end only reports the format", () => {
+  const errors = sessionErrors("later");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /must be a floating-local string/);
+});
+
 test("CMS YAML 1.2 calendar dates remain strings without quotes", () => {
   const record = parseYaml(`
 schema_version: 2

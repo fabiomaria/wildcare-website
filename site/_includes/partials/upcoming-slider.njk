@@ -14,7 +14,7 @@
 
 {%- set isSlim = upcomingVariant == "slim" -%}
 
-{% if upcomingItems.length %}
+{% if upcomingItems.length or not isSlim %}
 <section class="upcoming-slider upcoming-slider--{{ upcomingVariant }}" aria-label="Kommende Termine">
   <div class="container">
     <div class="upcoming-head">
@@ -27,12 +27,15 @@
         <h2 data-de="Was noch kommt" data-en="What&#8217;s Coming Next">Was noch kommt</h2>
       </div>
 {% endif %}
+{% if isSlim or upcomingItems.length > 1 %}
       <div class="upcoming-nav">
         <button class="upcoming-arrow" data-upcoming-prev data-aria-de="Zurück" data-aria-en="Previous" aria-label="Zurück" disabled>‹</button>
         <button class="upcoming-arrow" data-upcoming-next data-aria-de="Weiter" data-aria-en="Next" aria-label="Weiter">›</button>
       </div>
+{% endif %}
     </div>
 
+{% if upcomingItems.length %}
     <ul class="upcoming-track" data-upcoming-track>
 {% for item in upcomingItems %}
 {%- set cardTitleDe = "Montagskurs" if (item.kind == "montagskurs" or item.kind == "featured") else item.title.de -%}
@@ -63,6 +66,9 @@
           <div class="upcoming-detail">
             {{ icon("calendar") }}
             <span data-de="{{ item.dateLabel.de | attr }}" data-en="{{ item.dateLabel.en | attr }}">{{ item.dateLabel.de }}</span>
+{% if item.postponed %}
+            <strong data-de="Verschoben" data-en="Postponed">Verschoben</strong>
+{% endif %}
           </div>
 {% if item.timeLabel %}
           <div class="upcoming-detail">
@@ -74,17 +80,38 @@
             {{ icon("location") }}
             {{ item.venueName }}
           </div>
+{% if item.detailHref %}
           <div class="upcoming-actions">
             <a class="btn btn-secondary" href="{{ item.detailHref }}" data-de="Mehr erfahren" data-en="Learn more">Mehr erfahren</a>
-            <a class="btn btn-ghost" href="{{ item.icsHref }}" download data-de="Zum Kalender hinzufügen" data-en="Add to Calendar">Zum Kalender hinzufügen</a>
           </div>
+{% endif %}
         </article>
 {% endif %}
       </li>
 {% endfor %}
     </ul>
 
+{% if isSlim or upcomingItems.length > 1 %}
     <div class="upcoming-dots" data-upcoming-dots></div>
+{% endif %}
+{% else %}
+    <p data-de="Neue Termine folgen." data-en="New dates will be announced soon.">Neue Termine folgen.</p>
+{% endif %}
+{% if not isSlim %}
+    <aside class="card" style="border-left: 3px solid var(--terracotta); margin-top: var(--space-xl);">
+      <div class="upcoming-head" style="margin-bottom: 0;">
+        <div>
+          <p class="label" style="margin-bottom: 12px;" data-de="Kalender" data-en="Calendar">Kalender</p>
+          <h3 style="margin-bottom: 12px;" data-de="Alle Termine in deinem Kalender" data-en="All dates in your calendar">Alle Termine in deinem Kalender</h3>
+          <p style="font-size: 0.9375rem; opacity: 0.65;" data-de="Neue Termine und Änderungen erscheinen dort automatisch." data-en="New dates and changes appear there automatically.">Neue Termine und Änderungen erscheinen dort automatisch.</p>
+        </div>
+        <div class="button-row">
+          <a class="btn btn-primary" href="webcal://wildcare.space/wildcare.ics" data-de="Kalender abonnieren" data-en="Subscribe to calendar">Kalender abonnieren</a>
+          <a class="btn btn-secondary" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fwildcare.space%2Fwildcare.ics" target="_blank" rel="noopener" data-de="Google Calendar" data-en="Google Calendar">Google Calendar</a>
+        </div>
+      </div>
+    </aside>
+{% endif %}
   </div>
 </section>
 {% endif %}

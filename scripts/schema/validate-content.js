@@ -9,6 +9,7 @@ const {
 
 const LOCAL_DT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/;
 const LOCAL_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_SESSION_MS = 16 * 60 * 60 * 1000;
 const WEEKDAY_NUM = { sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6 };
 
 function getPath(value, dotted) {
@@ -96,6 +97,10 @@ function validateRecord(record, { type, registry, venueIds = new Set() }) {
           add(`schedule.sessions[].${key} must be a floating-local string YYYY-MM-DDTHH:mm (got ${typeof session[key]})`);
         }
       }
+      const [start, end] = [session.start_local, session.end_local]
+        .map((value) => (LOCAL_DT.test(value) ? Date.parse(`${value}Z`) : NaN));
+      if (end <= start) add(`schedule.sessions[]: session ${session.id} must end after it starts`);
+      else if (end - start > MAX_SESSION_MS) add(`schedule.sessions[]: session ${session.id} lasts more than 16 hours`);
     }
     const starts = sessions.map((session) => session.start_local).filter((value) => typeof value === "string").sort();
     const earliest = starts[0];

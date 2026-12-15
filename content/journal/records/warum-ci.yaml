@@ -23,7 +23,7 @@ de:
   hero_alt: Contact Improvisation — zwei Menschen in Bewegung
   cta:
     heading: Probier es aus
-    text: Jeden Montag, 17:45 Uhr, Orpheumgasse 11, Graz. Keine Erfahrung nötig.
+    text: Jeden Montag, 17:30 Uhr, Orpheumgasse 11, Graz. Keine Erfahrung nötig.
     buttons:
       - label: Kontakt & Anfahrt
         kind: link
@@ -49,7 +49,7 @@ en:
   hero_alt: Contact Improvisation — zwei Menschen in Bewegung
   cta:
     heading: Try It Out
-    text: Every Monday, 17:45, Orpheumgasse 11, Graz. No experience needed.
+    text: Every Monday, 17:30, Orpheumgasse 11, Graz. No experience needed.
     buttons:
       - label: Contact & Directions
         kind: link

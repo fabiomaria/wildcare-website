@@ -45,7 +45,7 @@ de:
           teacher: Fabio Gerhold
         - id: '261123'
           start_local: 2026-11-23 18:00
-          end_local: 2026-11-26 19:15
+          end_local: 2026-11-23 19:15
           venue: orpheumgasse
           room: 1B
           teacher: Fabio Gerhold
@@ -82,7 +82,7 @@ de:
     heading: Contact Improvisation in Graz.
     heading_html: Contact Improvisation<br>in <span>Graz</span>.
     subtitle: Spielerisch den eigenen Körper erforschen — mit Schwerkraft, Gleichgewicht und Berührung. Keine Vorkenntnisse nötig. Wirklich keine.
-    schedule: Jeden Montag, 17:45–19:15
+    schedule: Jeden Montag, 17:30–19:00
     address: Orpheumgasse 11, Graz
     basis: Spendenbasis
     cta: Jetzt anmelden
@@ -152,13 +152,13 @@ de:
   cta:
     label: Einladung
     heading: Komm tanz mit uns.
-    text: Jeden Montag, 17:45 Uhr, Orpheumgasse 11, Graz. Auf Spendenbasis, Einstieg jederzeit.
+    text: Jeden Montag, 17:30 Uhr, Orpheumgasse 11, Graz. Auf Spendenbasis, Einstieg jederzeit.
     button: Jetzt anmelden
   footer:
     connect_heading: Verbinden
   meta:
     title: Montagskurs — Contact Improvisation in Graz | Wild Care
-    description: Offener Contact Improvisation Workshop in Graz. Jeden Montag 17:45, Orpheumgasse 11. Auf Spendenbasis, keine Vorkenntnisse nötig.
+    description: Offener Contact Improvisation Workshop in Graz. Jeden Montag 17:30, Orpheumgasse 11. Auf Spendenbasis, keine Vorkenntnisse nötig.
   summary: Offener Contact-Improvisation-Kurs in Graz, jeden Montag auf Spendenbasis und ohne erforderliche Vorkenntnisse.
   title: Montagskurs — Contact Improvisation in Graz
 en:
@@ -167,7 +167,7 @@ en:
     label: Open Workshop
     heading: Contact Improvisation in Graz.
     subtitle: Playfully explore your own body — with gravity, balance and touch. No prior experience needed. Really none.
-    schedule: Every Monday, 17:45–19:15
+    schedule: Every Monday, 17:30–19:00
     basis: Donation-based
     cta: Sign up now
   practice:
@@ -228,7 +228,7 @@ en:
   cta:
     label: Invitation
     heading: Come dance with us.
-    text: Every Monday, 17:45, Orpheumgasse 11, Graz. Donation-based, join anytime.
+    text: Every Monday, 17:30, Orpheumgasse 11, Graz. Donation-based, join anytime.
     button: Sign up now
   footer:
     connect_heading: Connect

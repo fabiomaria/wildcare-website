@@ -43,7 +43,7 @@ de:
         value: Contact Improvisation — künstlerische Forschung & offene Praxis
       - icon: calendar
         label: Wann
-        value: Jeden Montag, 17:45 – 19:15
+        value: Jeden Montag, 17:30 – 19:00
       - icon: location
         label: Wo
         value: Orpheumgasse 11, 8020 Graz
@@ -76,7 +76,7 @@ de:
   cta:
     label: Einladung
     heading: Komm vorbei.
-    text: Du brauchst keine Erfahrung, nur bequeme Kleidung und Neugier. Jeden Montag, 17:45 Uhr, Orpheumgasse 11, Graz.
+    text: Du brauchst keine Erfahrung, nur bequeme Kleidung und Neugier. Jeden Montag, 17:30 Uhr, Orpheumgasse 11, Graz.
     button: Kontakt aufnehmen
   meta:
     title: Programm — Wild Care | Graz
@@ -119,7 +119,7 @@ en:
         value: Contact Improvisation — open workshop
       - icon: calendar
         label: When
-        value: Every Monday, 17:45 – 19:15
+        value: Every Monday, 17:30 – 19:00
       - icon: location
         label: Where
         value: Orpheumgasse 11, 8020 Graz
@@ -152,5 +152,5 @@ en:
   cta:
     label: Invitation
     heading: Come by.
-    text: You don’t need any experience, just comfortable clothing and curiosity. Every Monday, 17:45, Orpheumgasse 11, Graz.
+    text: You don’t need any experience, just comfortable clothing and curiosity. Every Monday, 17:30, Orpheumgasse 11, Graz.
     button: Get in touch

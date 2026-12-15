@@ -1219,7 +1219,7 @@ collections:
                     i18n: true
                     label: Row value
                     widget: string
-                    hint: 'Example: Every Monday, 17:45-19:15.'
+                    hint: 'Example: Every Monday, 17:30-19:00.'
               - name: register_label
                 i18n: true
                 label: Registration button text
@@ -1578,7 +1578,7 @@ collections:
                 label: Last updated
                 widget: datetime
                 required: false
-                hint: Bump this whenever the schedule below changes — it drives calendar-app update detection for the .ics subscription feed.
+                hint: Optional. Calendar apps now use the time of your last save.
               - name: registration
                 label: Registration
                 widget: object
