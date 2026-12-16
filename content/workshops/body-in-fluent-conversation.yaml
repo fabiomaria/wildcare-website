@@ -3,7 +3,7 @@ en:
   global:
     id: body-in-fluent-conversation
     primary_locale: en
-    status: draft
+    status: upcoming
     detail_page: true
     registration:
       url: https://tally.so/r/xVQjpo
