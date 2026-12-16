@@ -535,6 +535,23 @@ function loadWorkshopContent({ now = new Date() } = {}) {
       if (languageMode === "de_only") en = deRaw;
       de = normalizeWorkshopLocale(de);
       en = normalizeWorkshopLocale(en);
+      // Facilitator portrait images and focal points are shared media authored
+      // in the record's primary CMS locale; propagate them to the secondary
+      // locale so bilingual pages always render the primary-locale image.
+      if (languageMode === "bilingual") {
+        const cmsPrimary = normalized.global.primary_locale === "en" ? en : de;
+        const cmsSecondary = normalized.global.primary_locale === "en" ? de : en;
+        const primaryMembers = cmsPrimary.facilitators?.members || [];
+        const secondaryMembers = cmsSecondary.facilitators?.members || [];
+        for (let i = 0; i < Math.min(primaryMembers.length, secondaryMembers.length); i++) {
+          if (primaryMembers[i]?.image) {
+            secondaryMembers[i].image = primaryMembers[i].image;
+          }
+          if (primaryMembers[i]?.image_focus) {
+            secondaryMembers[i].image_focus = primaryMembers[i].image_focus;
+          }
+        }
+      }
       // Auto-derive the "When" facts row from the structured schedule (the
       // dates menu) so date/time is set once. Rendered only when a workshop
       // leaves the manual "Detailed schedule" list empty.

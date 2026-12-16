@@ -154,7 +154,7 @@ de:
     label: Leitung
     members:
       - name: Ronja Deml
-        image: assets/images/body-in-fluent-conversation-floor.jpg
+        image: /assets/uploads/20240121_132530.webp
         image_focus: center
         alt: 'Ronja Deml in Bewegung während einer Performance. Foto: Felix Walter.'
         role: Tänzerin · Choreografin · Tanzpädagogin
