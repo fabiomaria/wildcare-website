@@ -351,9 +351,12 @@ permalink: "{{ workshop.href }}"
                             <p class="detail-team-role"
                                 data-de="{{ member.role | attr }}"
                                 data-en="{{ altMember.role | attr }}">{{ member.role }}</p>
-                            <p
-                                data-de="{{ member.bio | attr }}"
-                                data-en="{{ altMember.bio | attr }}">{{ member.bio | safe }}</p>
+{% if workshop.language_mode == "bilingual" %}
+                            <div data-rich-lang="de"{% if workshop.primary_locale != "de" %} hidden{% endif %}>{{ de.facilitators.members[loop.index0].bio | bioText }}</div>
+                            <div data-rich-lang="en"{% if workshop.primary_locale != "en" %} hidden{% endif %}>{{ en.facilitators.members[loop.index0].bio | bioText }}</div>
+{% else %}
+                            <div>{{ member.bio | bioText }}</div>
+{% endif %}
                         </div>
                     </div>
 {% endfor %}

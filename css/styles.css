@@ -1668,6 +1668,10 @@ body.has-hero-video nav.nav-scrolled .nav-logo {
     opacity: 0.7;
 }
 
+.detail-team-info div p + p {
+    margin-top: var(--space-md);
+}
+
 .detail-team-info .detail-team-role {
     opacity: 1;
 }

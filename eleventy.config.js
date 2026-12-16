@@ -40,6 +40,20 @@ const richTextMarkdown = new MarkdownIt({
   typographer: false,
 });
 
+const multilineRichTextMarkdown = new MarkdownIt({
+  html: false,
+  breaks: true,
+  linkify: false,
+  typographer: false,
+});
+
+function renderBioText(value) {
+  const normalized = String(value || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/[ \t]*<br\s*\/?>[ \t]*/gi, "\n");
+  return new nunjucks.runtime.SafeString(multilineRichTextMarkdown.render(normalized));
+}
+
 function escapeHtmlAttr(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -774,6 +788,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
   eleventyConfig.addFilter("attr", (value) => new nunjucks.runtime.SafeString(escapeHtmlAttr(value)));
   eleventyConfig.addFilter("richText", (value) => new nunjucks.runtime.SafeString(richTextMarkdown.render(String(value || ""))));
+  eleventyConfig.addFilter("bioText", renderBioText);
   eleventyConfig.addFilter("navigationUrl", resolveNavigationUrl);
   eleventyConfig.addFilter("absoluteSiteUrl", absoluteSiteUrl);
   eleventyConfig.addFilter("cleanUrl", stripHtmlExt);
