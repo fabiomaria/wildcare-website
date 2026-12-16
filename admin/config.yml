@@ -1907,7 +1907,7 @@ collections:
                     label: Name
                     widget: string
                   - name: image
-                    i18n: true
+                    i18n: duplicate
                     label: Image
                     widget: image
                   - name: alt
@@ -3904,12 +3904,12 @@ collections:
                 widget: string
                 hint: 'Example: Valentyn Korotkevych. Shared between languages.'
               - name: image
-                i18n: true
+                i18n: duplicate
                 label: Portrait image
                 widget: image
-                hint: Editable in either language editor.
+                hint: Edited in the primary language; automatically synced to translations.
               - name: image_focus
-                i18n: true
+                i18n: duplicate
                 label: Portrait focal point
                 widget: select
                 default: center
@@ -4854,12 +4854,12 @@ collections:
                 widget: string
                 hint: 'Example: Valentyn Korotkevych. Shared between languages.'
               - name: image
-                i18n: true
+                i18n: duplicate
                 label: Portrait image
                 widget: image
-                hint: Editable in either language editor.
+                hint: Edited in the primary language; automatically synced to translations.
               - name: image_focus
-                i18n: true
+                i18n: duplicate
                 label: Portrait focal point
                 widget: select
                 default: center
