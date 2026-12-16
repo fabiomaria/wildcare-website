@@ -1,0 +1,174 @@
+en:
+  schema_version: 2
+  global:
+    id: body-in-fluent-conversation
+    primary_locale: en
+    status: draft
+    detail_page: true
+    registration:
+      url: https://wildcare.space/kontakt
+      availability: available
+    venue: orpheumgasse
+    updated_at: 2026-12-16T08:00:00.000Z
+    schedule:
+      event_status: scheduled
+      mode: dates
+      sessions:
+        - id: fri-eve
+          label: Day 1 · Probenhaus – Tanzebene
+          start_local: 2027-01-08T18:00
+          end_local: 2027-01-08T20:30
+        - id: sat-noon
+          label: Day 2 · Probenhaus – Raum 2
+          start_local: 2027-01-09T12:00
+          end_local: 2027-01-09T14:00
+    hero:
+      show_details: true
+      main_image: assets/images/body-in-fluent-conversation-main.jpg
+      main_image_focus: center
+      inset_image: assets/images/body-in-fluent-conversation-floor.jpg
+      inset_image_focus: center
+    description:
+      show_info: true
+    meta:
+      og_image: assets/images/body-in-fluent-conversation-floor.jpg
+      og_image_width: 1600
+      og_image_height: 1066
+    start_at: 2027-01-08T18:00:00.000Z
+  title: Body in Fluent Conversation
+  registration:
+    label: Register now
+    note: Both days are booked together (63 EUR total).
+  facts:
+    date: 8–9 January 2027
+    time: Fri 18:00–20:30 · Sat 12:00–14:00
+    location: Das Andere Theater, Orpheumgasse 11, 8020 Graz
+    price: 63 EUR (both days)
+    duration: 2 days (4.5 hours)
+    format:
+      - value: Improvisation, contemporary dance technique & bodywork
+    schedule:
+      - value: <b>Friday, 8 January 2027</b> 18:00–20:30 · Probenhaus – Tanzebene
+      - value: <b>Saturday, 9 January 2027</b> 12:00–14:00 · Probenhaus – Raum 2
+    schedule_note: Both days can only be booked together.
+    price_details:
+      - value: 63 EUR for both days (only bookable together)
+  card:
+    tags:
+      - label: Guest Workshop
+        style: default
+      - label: Improvisation & Bodywork
+        style: moss
+    subtitle: With Ronja Deml
+    summary: Listening precisely. Moving authentically. A two-day workshop with Ronja Deml combining improvisation, contemporary dance technique and bodywork into a living dialogue between impulse and execution.
+    detail_label: Learn more
+  hero:
+    badge: Guest Workshop · Improvisation & Bodywork
+    headline: Body in Fluent Conversation
+    headline_accent: with Ronja Deml
+    subtitle: Listening precisely. Moving authentically. Through improvisation, bodywork and technique, we explore what guides and blocks — creating a living dialogue between impulse and execution.
+    visual_aria: Body in Fluent Conversation workshop photos
+    main_alt: 'Ronja Deml dancing beside her shadow against a studio wall. Photo: Felix Walter.'
+    inset_alt: 'Ronja Deml in a grounded forward fold with hands on the wooden studio floor. Photo: Felix Walter.'
+    note_title: Impulse & execution
+    note_text: 'Where can I let go? And where do I have the clarity to know exactly what to do?'
+  description:
+    label: The Practice
+    heading: A living dialogue between impulse and execution.
+    body: |-
+      Listening precisely. Moving authentically. Through improvisation, bodywork and technique, we explore what guides and blocks — creating a living dialogue between impulse and execution.
+
+      This workshop combines improvisation, contemporary dance technique and bodywork into a cohesive whole that teaches us to understand the body deeply on many levels. Through targeted physical interventions — weight shifts, skeletal alignment, breathing cues and external guidance — we explore what guides us in dance and what blocks us.
+
+      We train ourselves to listen precisely, so as to better recognise where our body is in relation to everything around us, and to ask: “Where can I let go?” and “Where do I have the clarity to know exactly what to do?” The technical work provides a foundation, whilst improvisation opens up space for authentic decisions. This creates a living dialogue between impulse and execution — from which we act clearly and authentically.
+  closing_cta:
+    heading: Ready to move with us?
+    text: Join Ronja Deml for both days at Das Andere Theater in Graz.
+    button_label: Register now
+  facilitators:
+    label: Facilitator
+    members:
+      - name: Ronja Deml
+        image: assets/images/body-in-fluent-conversation-floor.jpg
+        image_focus: center
+        alt: 'Ronja Deml in movement during a performance. Photo: Felix Walter.'
+        role: Dancer · Choreographer · Movement Educator
+        bio: Ronja is a dancer and choreographer. Since the age of seven, she has been shaped and guided by dance and movement. Since 2017, her focus has been consolidated through numerous intensive training courses in contemporary dance, contact improvisation, Gaga, acrobatics, instant composition, release technique and floorwork across various European countries. Her teaching is also characterised by approaches to bodywork, authentic movement and somatic practices. In 2023, she completed the full-time “Dance Education and Choreography” course at the Tanz-Zentrale in Leipzig. Since early 2025, she has been part of the programme at the Kunstmuseen Erfurt in the Galerie Waidspeicher, leading workshops and dance improvisations. Most recently, she took part in a dance performance programme called “Bodies in Composition” in France.
+    quotes:
+      - quote: “The technical work provides a foundation, whilst improvisation opens up space for authentic decisions.”
+        author: Ronja Deml
+  meta:
+    title: Body in Fluent Conversation with Ronja Deml — Workshop | Wild Care
+    description: 'Body in Fluent Conversation: a two-day workshop combining improvisation, contemporary dance technique and bodywork with Ronja Deml. 8–9 January 2027, Das Andere Theater, Graz.'
+    og_title: Body in Fluent Conversation with Ronja Deml
+    og_description: Listening precisely. Moving authentically. Two-day workshop with Ronja Deml on 8–9 January 2027 in Graz.
+    og_image_alt: 'Ronja Deml in a grounded forward fold on a studio floor. Photo: Felix Walter.'
+de:
+  title: Body in Fluent Conversation
+  registration:
+    label: Jetzt anmelden
+    note: Beide Tage sind nur gemeinsam buchbar (63 EUR gesamt).
+  facts:
+    date: 8.–9. Jänner 2027
+    time: Fr 18:00–20:30 · Sa 12:00–14:00
+    location: Das Andere Theater, Orpheumgasse 11, 8020 Graz
+    price: 63 EUR (beide Tage)
+    duration: 2 Tage (4,5 Stunden)
+    format:
+      - value: Improvisation, zeitgenössische Tanztechnik & Körperarbeit
+    schedule:
+      - value: <b>Freitag, 8. Jänner 2027</b> 18:00–20:30 · Probenhaus – Tanzebene
+      - value: <b>Samstag, 9. Jänner 2027</b> 12:00–14:00 · Probenhaus – Raum 2
+    schedule_note: Beide Tage können nur gemeinsam gebucht werden.
+    price_details:
+      - value: 63 EUR für beide Tage (nur gemeinsam buchbar)
+  card:
+    tags:
+      - label: Gast-Workshop
+        style: default
+      - label: Improvisation & Körperarbeit
+        style: moss
+    subtitle: Mit Ronja Deml
+    summary: Präzise lauschen. Authentisch bewegen. Ein zweitägiger Workshop mit Ronja Deml, der Improvisation, zeitgenössische Tanztechnik und Körperarbeit zu einem lebendigen Dialog zwischen Impuls und Ausführung verbindet.
+    detail_label: Mehr erfahren
+  hero:
+    badge: Gast-Workshop · Improvisation & Körperarbeit
+    headline: Body in Fluent Conversation
+    headline_accent: mit Ronja Deml
+    subtitle: Präzise lauschen. Authentisch bewegen. Durch Improvisation, Körperarbeit und Technik erforschen wir, was uns leitet und was uns blockiert — ein lebendiger Dialog zwischen Impuls und Ausführung.
+    visual_aria: Fotos zum Workshop Body in Fluent Conversation
+    main_alt: 'Ronja Deml tanzt neben ihrem Schatten an einer Studiowand. Foto: Felix Walter.'
+    inset_alt: 'Ronja Deml in einer geerdeten Vorbeuge mit den Händen auf dem Holzboden. Foto: Felix Walter.'
+    note_title: Impuls & Ausführung
+    note_text: 'Wo kann ich loslassen? Und wo habe ich die Klarheit, genau zu wissen, was zu tun ist?'
+  description:
+    label: Die Praxis
+    heading: Ein lebendiger Dialog zwischen Impuls und Ausführung.
+    body: |-
+      Präzise lauschen. Authentisch bewegen. Durch Improvisation, Körperarbeit und Technik erforschen wir, was uns leitet und was uns blockiert — so entsteht ein lebendiger Dialog zwischen Impuls und Ausführung.
+
+      Dieser Workshop verbindet Improvisation, zeitgenössische Tanztechnik und Körperarbeit zu einem stimmigen Ganzen, das uns den Körper auf vielen Ebenen tief verstehen lässt. Durch gezielte körperliche Interventionen — Gewichtsverlagerungen, skelettale Ausrichtung, Atemimpulse und äußere Führung — erforschen wir, was uns im Tanz leitet und was uns blockiert.
+
+      Wir üben uns darin, präzise zu lauschen, um besser wahrzunehmen, wo unser Körper im Verhältnis zu allem um uns herum ist, und zu fragen: „Wo kann ich loslassen?“ und „Wo habe ich die Klarheit, genau zu wissen, was zu tun ist?“ Die technische Arbeit bildet ein Fundament, während Improvisation Raum für authentische Entscheidungen öffnet. So entsteht ein lebendiger Dialog zwischen Impuls und Ausführung — aus dem heraus wir klar und authentisch handeln.
+  closing_cta:
+    heading: Lust, mit uns zu forschen?
+    text: Sei an beiden Tagen mit Ronja Deml im Das Andere Theater in Graz dabei.
+    button_label: Jetzt anmelden
+  facilitators:
+    label: Leitung
+    members:
+      - name: Ronja Deml
+        image: assets/images/body-in-fluent-conversation-floor.jpg
+        image_focus: center
+        alt: 'Ronja Deml in Bewegung während einer Performance. Foto: Felix Walter.'
+        role: Tänzerin · Choreografin · Tanzpädagogin
+        bio: Ronja ist Tänzerin und Choreografin. Seit ihrem siebten Lebensjahr wird sie von Tanz und Bewegung geprägt und begleitet. Seit 2017 vertieft sie ihren Schwerpunkt durch zahlreiche Intensivtrainings in zeitgenössischem Tanz, Contact Improvisation, Gaga, Akrobatik, Instant Composition, Release Technique und Floorwork in verschiedenen europäischen Ländern. Ihr Unterricht ist zudem geprägt von Ansätzen aus der Körperarbeit, Authentic Movement und somatischen Praktiken. 2023 schloss sie die Vollzeitausbildung „Tanzpädagogik und Choreografie“ an der Tanz-Zentrale in Leipzig ab. Seit Anfang 2025 ist sie Teil des Programms der Kunstmuseen Erfurt in der Galerie Waidspeicher, wo sie Workshops und Tanzimprovisationen leitet. Zuletzt nahm sie am Tanzperformance-Programm „Bodies in Composition“ in Frankreich teil.
+    quotes:
+      - quote: „Die technische Arbeit bildet ein Fundament, während Improvisation Raum für authentische Entscheidungen öffnet.“
+        author: Ronja Deml
+  meta:
+    title: Body in Fluent Conversation mit Ronja Deml — Workshop | Wild Care
+    description: 'Body in Fluent Conversation: ein zweitägiger Workshop zu Improvisation, zeitgenössischer Tanztechnik und Körperarbeit mit Ronja Deml. 8.–9. Jänner 2027, Das Andere Theater, Graz.'
+    og_title: Body in Fluent Conversation mit Ronja Deml
+    og_description: Präzise lauschen. Authentisch bewegen. Zweitägiger Workshop mit Ronja Deml am 8.–9. Jänner 2027 in Graz.
+    og_image_alt: 'Ronja Deml in einer geerdeten Vorbeuge auf dem Studioboden. Foto: Felix Walter.'
